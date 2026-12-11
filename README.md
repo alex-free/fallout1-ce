@@ -36,7 +36,29 @@ $ sudo apt install libsdl2-2.0-0
 
 ### macOS
 
-> **NOTE**: macOS 10.11 (El Capitan) or higher is required. Runs natively on Intel-based Macs and Apple Silicon.
+> **NOTE**: macOS 10.4.11 Intel (tiger) is required. Steps:
+
+1) Install tigerports from http://tigerports.su
+
+2) Install deps: sudo port -d install git cmake innoextract libsdl2 gcc16
+
+3) Clone this branch: git clone -b tiger https://github.com/alex-free/fallout1-ce
+
+4) Change into the source: cd fallout1-ce
+
+5) Configure the source: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/opt/local/bin/gcc-mp-16 -DCMAKE_CXX_COMPILER=/opt/local/bin/g++-mp-16
+
+6) Build the project: cmake --build build --parallel $(sysctl -n hw.model)
+
+7) Make a Fallout dir (it doesn't have to be here): mkdir /Applications/Fallout
+
+8) Copy the app: cp -r "build/Fallout Community Edition.app" /Applications/Fallout
+
+9) Follow instructions below to put the assets into /Applications/Fallout.
+
+10) Double click "/Applications/Fallout Community Edition.app"
+
+11) Note: Resolution/fullscreen/window mode can be configured by editing f1_res.ini.
 
 - Use Windows installation as a base - it contains data assets needed to play. Copy `Fallout` folder somewhere, for example `/Applications/Fallout`.
 
