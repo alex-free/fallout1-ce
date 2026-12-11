@@ -44,10 +44,13 @@ int main(int argc, char* argv[])
     SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0");
     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
     chdir(iOSGetDocumentsPath());
-#endif
+//#endif
 
-#if __APPLE__ && TARGET_OS_OSX
+//#if __APPLE__ && TARGET_OS_OSX
+// Is this, an SDL issue? It does not define TARGET_OS_OSX on Tiger.
+#elif __APPLE__
     char* basePath = SDL_GetBasePath();
+    printf("basePath: %s", basePath);
     chdir(basePath);
     SDL_free(basePath);
 #endif
